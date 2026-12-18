@@ -1,8 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#2c3e50"/>
-  <rect x="96" y="128" width="320" height="220" rx="16" fill="#ffffff"/>
-  <rect x="96" y="128" width="320" height="74" fill="#e74c3c"/>
-  <rect x="96" y="202" width="320" height="74" fill="#ffffff"/>
-  <rect x="96" y="276" width="320" height="72" fill="#27ae60"/>
-  <circle cx="256" cy="238" r="34" fill="#f39c12"/>
+  <clipPath id="iconClip"><rect width="512" height="512" rx="96"/></clipPath>
+  <g clip-path="url(#iconClip)">
+    <rect width="512" height="170.67" fill="#007A3D"/>
+    <rect y="170.67" width="512" height="170.67" fill="#FFFFFF"/>
+    <rect y="341.33" width="512" height="170.67" fill="#000000"/>
+    <g fill="#CE1126">
+      <polygon points="170,256 175.18,270.27 190.65,270.65 178.34,279.73 182.77,294.45 170,286.17 157.23,294.45 161.66,279.73 149.35,270.65 164.82,270.27"/>
+      <polygon points="256,256 261.18,270.27 276.65,270.65 264.34,279.73 268.77,294.45 256,286.17 243.23,294.45 247.66,279.73 235.35,270.65 250.82,270.27"/>
+      <polygon points="342,256 347.18,270.27 362.65,270.65 350.34,279.73 354.77,294.45 342,286.17 329.23,294.45 333.66,279.73 321.35,270.65 336.82,270.27"/>
+    </g>
+  </g>
 </svg>

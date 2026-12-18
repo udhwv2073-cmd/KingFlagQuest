@@ -92,8 +92,8 @@ function countryDisplayName(c) { return lang === 'en' ? c.nameEn : c.nameAr; }
 // ---------- Difficulty ----------
 const DIFFICULTIES = {
   easy:   { options: 4, rounds: 10, time: 0 },
-  medium: { options: 6, rounds: 10, time: 15 },
-  hard:   { options: 8, rounds: 12, time: 10 }
+  medium: { options: 4, rounds: 10, time: 15 },
+  hard:   { options: 4, rounds: 12, time: 10 }
 };
 
 // ---------- Countries data ----------
