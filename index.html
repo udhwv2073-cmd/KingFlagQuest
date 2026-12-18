@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2c3e50">
+  <meta name="description" content="لعبة تخمين الأعلام: اختر علم الدولة الصحيح من بين عدة أعلام">
+  <title>لعبة تخمين الأعلام - Guess the Flag</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://flagcdn.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="game-container">
+    <div class="top-bar">
+      <button class="btn-lang" id="langBtn" onclick="toggleLanguage()" aria-label="Language">EN</button>
+    </div>
+
+    <!-- شاشة البداية -->
+    <div class="screen start-screen" id="startScreen">
+      <h1 data-i18n="title">لعبة تخمين الأعلام</h1>
+      <p data-i18n="subtitle">اسم الدولة سيظهر أعلاه، اختر العلم الصحيح من بين عدة أعلام</p>
+
+      <div class="setup-controls">
+        <label>
+          <span data-i18n="difficulty">الصعوبة</span>
+          <select id="difficultySelect">
+            <option value="easy" data-i18n="easy">سهل</option>
+            <option value="medium" data-i18n="medium">متوسط (مؤقّت)</option>
+            <option value="hard" data-i18n="hard">صعب (مؤقّت)</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="category">الفئة</span>
+          <select id="categorySelect">
+            <option value="all" data-i18n="catAll">العالم كله</option>
+            <option value="arab" data-i18n="catArab">الدول العربية</option>
+            <option value="Africa" data-i18n="Africa">أفريقيا</option>
+            <option value="Europe" data-i18n="Europe">أوروبا</option>
+            <option value="Asia" data-i18n="Asia">آسيا</option>
+            <option value="Americas" data-i18n="Americas">الأمريكتان</option>
+            <option value="Oceania" data-i18n="Oceania">أوقيانوسيا</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="high-score" id="highScoreStart"></p>
+      <p class="daily-status" id="dailyStatus"></p>
+      <p class="stats-line" id="statsLine"></p>
+      <div class="achievements" id="achievementsStart"></div>
+
+      <button class="start-btn" onclick="startGame()" data-i18n="play">العب الآن</button>
+      <button class="btn-daily" onclick="startDaily()" data-i18n="dailyChallenge">تحدي اليوم</button>
+    </div>
+
+    <!-- شاشة اللعبة -->
+    <div class="screen game-screen" id="gameScreen">
+      <div class="header">
+        <h2><span data-i18n="countryName">اسم الدولة</span>: <span id="countryName" class="country-name"></span></h2>
+        <div class="score">
+          <span><span data-i18n="score">النتيجة</span>: <strong id="scoreValue">0</strong>/<strong id="scoreTotal">10</strong></span>
+          <span><span data-i18n="round">الجولة</span>: <strong id="roundValue">1</strong></span>
+        </div>
+        <div class="timer-wrap" id="timerWrap" hidden>
+          <span id="timerText">⏱ 15</span>
+          <div class="timer-bar-bg"><div class="timer-bar" id="timerBar"></div></div>
+        </div>
+      </div>
+
+      <div class="flags-container" id="flagsContainer"></div>
+
+      <div class="hint" id="hint" role="status" aria-live="polite"></div>
+
+      <div class="controls">
+        <button class="btn-hint" id="hintBtn" onclick="useHint()" data-i18n="hintBtn">تلميح</button>
+        <button class="btn-restart" onclick="restartGame()" data-i18n="restart">إعادة اللعب</button>
+        <button class="btn-exit" onclick="exitGame()" data-i18n="exit">الخروج</button>
+      </div>
+    </div>
+
+    <!-- شاشة انتهاء اللعبة -->
+    <div class="screen end-screen" id="endScreen">
+      <h2 data-i18n="gameOver">انتهت اللعبة!</h2>
+      <p><span data-i18n="got">حصلت على</span> <strong id="finalScore">0</strong> <span data-i18n="of">من</span> <strong id="finalTotal">10</strong></p>
+      <p class="high-score" id="highScoreEnd"></p>
+      <div class="stars" id="stars"></div>
+      <div class="leaderboard" id="leaderboardWrap" hidden>
+        <h3 data-i18n="leaderboard">أعلى النتائج على هذا الجهاز</h3>
+        <ol id="leaderboard"></ol>
+      </div>
+      <div class="achievements" id="achievementsEnd"></div>
+      <p class="share-msg" id="shareMsg" role="status"></p>
+      <button class="play-again" onclick="restartGame()" data-i18n="playAgain">اللعب مرة أخرى</button>
+      <button class="btn-share" onclick="shareResult()" data-i18n="share">مشاركة النتيجة</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
